@@ -1,0 +1,13 @@
+@media (min-width: 1300px) {
+    #product_details .js_product .product_price{
+        position: fixed;
+        right: 60px;
+        top: 20%;
+}
+}
+@media (min-width: 2000px) {
+    #product_details .js_product .product_price {
+        right: 17%;
+    }
+}
+
