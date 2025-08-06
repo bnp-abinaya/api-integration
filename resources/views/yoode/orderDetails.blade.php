@@ -25,10 +25,9 @@
                     };
                 @endphp
 
-                <p><strong>Status:</strong> <span id="status-badge-{{ $orderId }}">
-    <span class="badge {{ $badgeClass }}">{{ $status }}</span>
-</span>
-</p>
+                <p><strong>Status:</strong> <span class="badge {{ $badgeClass }}">
+                        {{ $status }}
+                    </span></p>
             </div>
         </div>
 

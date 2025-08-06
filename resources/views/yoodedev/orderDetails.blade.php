@@ -16,19 +16,23 @@
                     {{ $order['customer']['lastName'] ?? 'N/A'}}
                 </p>
                 <p><strong>Email:</strong> {{ $order['customer']['email'] ?? 'N/A'}}</p>
-                @php
-                    $status = $order['displayFulfillmentStatus'] ?? 'N/A';
-                    $badgeClass = match ($status) {
-                        'FULFILLED' => 'bg-success',
-                        'UNFULFILLED' => 'bg-danger',
-                        'PARTIALLY_FULFILLED' => 'bg-warning text-dark',
-                        default => 'bg-secondary'
-                    };
-                @endphp
+             @php
+    $status = $order['displayFulfillmentStatus'] ?? 'N/A';
+    $badgeClass = match ($status) {
+        'FULFILLED' => 'bg-success',
+        'UNFULFILLED' => 'bg-danger',
+        'PARTIALLY_FULFILLED' => 'bg-warning text-dark',
+        default => 'bg-secondary'
+    };
+@endphp
 
-                <p><strong>Status:</strong> <span class="badge {{ $badgeClass }}">
-                        {{ $status }}
-                    </span></p>
+<p>
+    <strong>Status:</strong>
+    <span id="status-badge-{{ $order['id'] }}" class="badge {{ $badgeClass }}">
+        {{ $status }}
+    </span>
+</p>
+
             </div>
         </div>
 

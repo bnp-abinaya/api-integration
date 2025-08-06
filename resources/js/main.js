@@ -55,23 +55,24 @@ $(document).ready(function () {
     }
 
     function updateOrderStatus(orderId) {
-        const numericId = orderId.split("/").pop();
-        fetch(`/order-status/${numericId}`)
-            .then(response => response.json())
-            .then(data => {
-                const status = data.status;
-                const badgeClassMap = {
-                    'FULFILLED': 'bg-success',
-                    'UNFULFILLED': 'bg-danger',
-                    'PARTIALLY_FULFILLED': 'bg-warning text-dark'
-                };
-                const badgeClass = badgeClassMap[status] || 'bg-secondary';
+    const numericId = orderId.split("/").pop(); // Extracts only the numeric part
+    fetch(`/order-status/${numericId}`)
+        .then(response => response.json())
+        .then(data => {
+            const status = data.status;
+            const badgeClassMap = {
+                'FULFILLED': 'bg-success',
+                'UNFULFILLED': 'bg-danger',
+                'PARTIALLY_FULFILLED': 'bg-warning text-dark'
+            };
+            const badgeClass = badgeClassMap[status] || 'bg-secondary';
 
-                const badgeHtml = `<span class="badge ${badgeClass}">${status}</span>`;
-                document.getElementById(`status-badge-${orderId}`).innerHTML = badgeHtml;
-            })
-            .catch(error => {
-                console.error('Error fetching status:', error);
-            });
-    }
+            const badgeHtml = `<span class="badge ${badgeClass}">${status}</span>`;
+            document.getElementById(`status-badge-${numericId}`).innerHTML = badgeHtml;
+        })
+        .catch(error => {
+            console.error('Error fetching status:', error);
+        });
+}
+
 });
